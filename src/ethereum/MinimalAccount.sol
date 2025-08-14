@@ -85,8 +85,8 @@ contract MinimalAccount is IAccount, Ownable {
 
     function _payPreFund(uint256 missingAccountFunds) internal {
         if (missingAccountFunds > 0) {
-            (bool success,) = payable(msg.sender).call{value: type(uint256).max}("");
-            (success); // Ignore success, as we are not checking the return value
+            (bool success,) = payable(msg.sender).call{value: missingAccountFunds, gas: type(uint256).max}("");
+            (success);
         }
     }
 
