@@ -11,8 +11,9 @@ import {
 import {ACCOUNT_VALIDATION_SUCCESS_MAGIC} from
     "lib/foundry-era-contracts/src/system-contracts/contracts/interfaces/IAccount.sol";
 import {BOOTLOADER_FORMAL_ADDRESS} from "lib/foundry-era-contracts/src/system-contracts/contracts/Constants.sol";
+import {ZkSyncChainChecker} from "lib/foundry-devops/src/ZkSyncChainChecker.sol";
 
-contract ZkMinimalAccountTest is Test {
+contract ZkMinimalAccountTest is Test, ZkSyncChainChecker {
     ZkMinimalAccount zkMinimalAccount;
     ERC20Mock usdc;
 
@@ -50,7 +51,7 @@ contract ZkMinimalAccountTest is Test {
         assertEq(usdc.balanceOf(address(zkMinimalAccount)), AMOUNT);
     }
 
-    function testZkValidateTransaction() external {
+    function testZkValidateTransaction() external onlyZkSync {
         address dest = address(usdc);
         uint256 value = 0;
         bytes memory data = abi.encodeWithSelector(ERC20Mock.mint.selector, address(zkMinimalAccount), AMOUNT);
